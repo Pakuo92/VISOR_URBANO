@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visor Urbano — Municipio de Querétaro</title>
+
+  <!-- MapLibre GL -->
+  <link href="https://unpkg.com/maplibre-gl@4.5.2/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.5.2/dist/maplibre-gl.js"></script>
+
+  <!-- Leaflet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" rel="stylesheet" />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr-left">
+    <div class="hdr-title">VISOR URBANO</div>
+    <div class="hdr-sep"></div>
+    <div class="hdr-sub">Visor Urbano<br>Municipio de Querétaro</div>
+  </div>
+  <div class="hdr-right">
+    <a href="#">Manual de Usuario</a>
+    <div class="hdr-sep"></div>
+    <a href="#">Salir</a>
+    <div class="hdr-sep"></div>
+    <img src="data:image/jpeg;base64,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" class="hdr-logo-img" alt="Querétaro Municipio">
+  </div>
+</header>
+
+<div id="status-bar">Selecciona capas en el panel para visualizarlas.</div>
+
+<div id="main">
+
+  <!-- PANEL IZQUIERDO CAPAS -->
+  <div id="panel-capas">
+    <div id="capas-tab" onclick="togglePanelCapas()" title="Desplegar/plegar capas">
+      <span id="capas-tab-icon">◀ CAPAS</span>
+    </div>
+
+    <!-- Capas -->
+    <div id="capas-area">
+      <div class="sec-hdr">Capas</div>
+      <div id="capas-inner">
+        <div id="layer-list"></div>
+        <div id="leyenda-zonif" style="display:none;">
+          <div id="leyenda-header" onclick="toggleLeyendaBody()">
+            <span id="leyenda-title">Zonificación</span>
+            <button id="leyenda-toggle-btn" title="Desplegar/replegar leyenda">▼</button>
+          </div>
+          <div id="leyenda-body"></div>
+        </div>
+        <div id="leyenda-zmbt" style="display:none;">
+          <div id="leyenda-zmbt-header" onclick="toggleLeyendaZmbtBody()">
+            <span id="leyenda-zmbt-title">Zonificación ZMBT</span>
+            <button id="leyenda-zmbt-toggle-btn" title="Desplegar/replegar leyenda ZMBT">▼</button>
+          </div>
+          <div id="leyenda-zmbt-body"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAPA -->
+  <div id="map">
+    <button id="btn-toggle-capas" onclick="toggleCapasPanel()">&#9664;</button>
+    <button id="btn-toggle-panel" onclick="togglePanelDerecho()">&#9654;</button>
+    <div id="ml-zonif"></div>
+    <div id="popup-mvt"></div>
+    <div id="zoom-indicator" class="warn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+      </svg>
+      <span id="zoom-value">Z 12</span>
+    </div>
+  </div><!-- /map -->
+
+  <!-- PANEL DERECHO — Buscador de Colonias -->
+  <div id="panel">
+    <div class="sec-hdr" style="padding:.45em .7em;border-bottom:1px solid #e2e8f0;">🔍 Buscar Fraccionamiento o Condominio</div>
+    <div id="buscador-colonias">
+      <input id="col-input" type="text" placeholder="Nombre de fraccionamiento…"
+             oninput="filtrarColonias()" />
+      <button onclick="limpiarBusquedaColonias()">✕</button>
+    </div>
+    <div id="colonias-resultados">
+      <div id="col-sin-resultados">Sin resultados</div>
+    </div>
+    <div class="sec-hdr" id="panel-info-hdr">
+      <span>📋 Información del Uso de Suelo</span>
+      <button onclick="cerrarPopupUniversal()" title="Limpiar información">✕</button>
+    </div>
+    <div id="panel-info">
+      <div id="panel-info-vacio">Activa una capa y haz clic en un polígono del mapa para ver su información aquí.</div>
+    </div>
+  </div><!-- /panel -->
+
+</div><!-- /main -->
+
+<div id="footer-bar">
+  ES IMPORTANTE PRECISAR QUE LOS DATOS QUE COMPONEN ESTA CONSULTA SON DE CARÁCTER INFORMATIVO,
+  POR LO QUE CARECEN DE VALIDEZ OFICIAL Y EN CASO DE RESULTAR DE INTERÉS ESPECÍFICO TENDRÁ QUE RATIFICARSE
+  EL CONTENIDO CORRESPONDIENTE, BAJO LOS PROCEDIMIENTOS ADMINISTRATIVOS EMITIDOS POR ESTA UNIDAD ADMINISTRATIVA.
+  Municipio de Querétaro © Todos los Derechos Reservados.
+</div>
+
+<!-- POPUP UNIVERSAL — fuera de #map para quedar sobre el canvas WebGL -->
+<div id="popup-universal">
+  <button class="pu-close" onclick="cerrarPopupUniversal()" style="position:absolute;top:4px;right:6px;z-index:10;">&#x2715;</button>
+  <div class="pu-header" id="pu-header">
+    <span id="pu-title">Info</span>
+  </div>
+  <div class="pu-body">
+    <table class="pu-table" id="pu-table"></table>
+  </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<!-- Lógica principal -->
+<script src="app.js"></script>
+
+</body>
+</html>
